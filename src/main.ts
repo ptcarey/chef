@@ -3,6 +3,7 @@ import './style.css';
 import Phaser from 'phaser';
 import { C, H, W } from './game/theme';
 import { unlockAudio } from './game/sfx';
+import { startUpdateWatcher } from './game/updater';
 import { BootScene } from './scenes/BootScene';
 import { MenuScene } from './scenes/MenuScene';
 import { PlayScene } from './scenes/PlayScene';
@@ -42,3 +43,5 @@ async function start() {
 }
 
 void start();
+// Always check the server for a newer version of the game.
+startUpdateWatcher();

@@ -16,6 +16,10 @@ npx wrangler login
 npm run deploy
 ```
 
+## How updates reach players
+
+Each deploy gets a new build id in `/version.json`. Open games check it every minute and when brought back to the foreground, then reload on the menu. Nothing for players to do. To check what is live, open `https://chef.dusty.games/version.json`.
+
 ## Before launch
 
 - Remove `noindex` from `index.html`, `public/_headers` and `public/robots.txt` (only when Peter says so).

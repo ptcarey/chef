@@ -4,6 +4,7 @@ import { drawKitchen, emojiText, iconButton, label } from '../game/art';
 import { Mouth } from '../game/mouth';
 import { isMuted, sfx, toggleMute } from '../game/sfx';
 import { load } from '../game/storage';
+import { setSafePoint } from '../game/updater';
 import { C, W } from '../game/theme';
 
 export class MenuScene extends Phaser.Scene {
@@ -12,6 +13,8 @@ export class MenuScene extends Phaser.Scene {
   }
 
   create() {
+    // The menu is a safe moment to reload if a new version is waiting.
+    setSafePoint(true);
     drawKitchen(this);
     const save = load();
     // Testing shortcut: ?unlock=1 opens every level.

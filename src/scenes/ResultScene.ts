@@ -6,6 +6,7 @@ import { drawBun, drawItem, drawKitchen, emojiText, fitImage, iconButton, label,
 import { Mouth } from '../game/mouth';
 import { sfx } from '../game/sfx';
 import { update } from '../game/storage';
+import { applyUpdateIfPending, setSafePoint } from '../game/updater';
 import { C, H, W } from '../game/theme';
 
 const REACTION: Record<Mood, { text: string; emoji: string[]; sound: () => void }> = {
@@ -46,6 +47,7 @@ export class ResultScene extends Phaser.Scene {
   }
 
   create() {
+    setSafePoint(false); // let the mouth finish its reaction
     drawKitchen(this);
     const counter = this.add.graphics();
     counter.fillStyle(0xd9a066, 1).fillRect(0, 820, W, 40);
@@ -246,6 +248,8 @@ export class ResultScene extends Phaser.Scene {
       const x = W / 2 + (i - (buttons.length - 1) / 2) * 170;
       const b = iconButton(this, x, 1210, emoji, () => {
         sfx.tap();
+        // A new version is waiting: load it now (lands on the menu).
+        if (applyUpdateIfPending()) return;
         fn();
       }, 120, fill);
       b.container.setDepth(40).setScale(0);

@@ -5,6 +5,7 @@ import { applyGrill, applyHammer, satisfied } from '../logic/kitchen';
 import { buildSchedule, type Slot } from '../logic/schedule';
 import { drawItem, drawTrolley, emojiText, fitImage, iconButton, label, popup, reduceMotion, TROLLEY_W } from '../game/art';
 import { isMuted, sfx, toggleMute } from '../game/sfx';
+import { setSafePoint } from '../game/updater';
 import { BELT_LEFT, BELT_RIGHT, BELT_W, C, H, LANE_W, W, laneOf, laneX } from '../game/theme';
 
 const TROLLEY_Y = 960; // middle of the basket opening
@@ -63,6 +64,7 @@ export class PlayScene extends Phaser.Scene {
   }
 
   create() {
+    setSafePoint(false); // never reload mid-round
     this.drawBackground();
 
     // Food piles up in the basket opening, drawn in front so it is easy to see.

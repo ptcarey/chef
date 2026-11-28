@@ -5,5 +5,17 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   X-Robots-Tag: noindex, nofollow
 
+# The page itself must always be checked with the server, so a new deploy is picked up.
+/
+  Cache-Control: no-cache, must-revalidate
+
+/index.html
+  Cache-Control: no-cache, must-revalidate
+
+# Polled by the game to spot new versions. Never cached.
+/version.json
+  Cache-Control: no-store
+
+# Code, art and fonts have the build hash in their names, so they can be cached forever.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
