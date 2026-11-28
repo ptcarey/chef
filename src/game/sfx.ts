@@ -81,6 +81,9 @@ export const sfx = {
     tone(233, 100, 0.6, 'sawtooth', 0.08, 0.05);
   },
   hmm: () => tone(330, 260, 0.4, 'triangle', 0.18),
+  shiver: () => {
+    for (let i = 0; i < 10; i++) tone(i % 2 ? 420 : 460, i % 2 ? 420 : 460, 0.06, 'triangle', 0.15, i * 0.07);
+  },
   count: () => tone(880, 880, 0.12, 'sine', 0.18),
   go: () => tone(660, 1320, 0.25, 'triangle', 0.22),
 };

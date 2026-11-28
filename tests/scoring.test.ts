@@ -69,4 +69,26 @@ describe('scoreFood', () => {
     const r = scoreFood(burger, [...perfect.filter((c) => c.id !== 'tomato'), { id: 'squishedTomato' }]);
     expect(r.score).toBe(9);
   });
+
+  it('reacts to raw meat as cold, not cooked', () => {
+    const r = scoreFood(burger, [...perfect.filter((c) => c.id !== 'patty'), { id: 'patty', doneness: 'raw' }]);
+    expect(r.score).toBe(8);
+    expect(r.mood).toBe('cold');
+  });
+
+  it('reacts to burnt meat as burnt', () => {
+    const r = scoreFood(burger, [...perfect.filter((c) => c.id !== 'patty'), { id: 'patty', doneness: 'burnt' }]);
+    expect(r.mood).toBe('burnt');
+  });
+
+  it('only says spicy when there is a chilli', () => {
+    const raw = [...perfect.filter((c) => c.id !== 'patty'), { id: 'patty', doneness: 'raw' as const }];
+    expect(scoreFood(burger, raw).mood).not.toBe('spicy');
+    expect(scoreFood(burger, [...raw, { id: 'chilli' }]).mood).toBe('spicy');
+  });
+
+  it('puts poo ahead of everything', () => {
+    const r = scoreFood(burger, [{ id: 'patty', doneness: 'raw' }, { id: 'chilli' }, { id: 'poo' }]);
+    expect(r.mood).toBe('gross');
+  });
 });

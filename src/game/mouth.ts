@@ -25,6 +25,8 @@ const FACE_ART: Record<Face, { key: string; tint?: number }[]> = {
   weird: [{ key: 'mouth-confused' }, { key: 'mouth-grimace' }],
   gross: [{ key: 'mouth-gross' }, { key: 'mouth-grimace' }],
   spicy: [{ key: 'mouth-spicy' }],
+  cold: [{ key: 'mouth-grimace', tint: 0xb8dcff }],
+  burnt: [{ key: 'mouth-confused', tint: 0xbbb0a8 }],
 };
 
 /** Pictures with extra bits above or below the lips (steam, a long tongue) sit off-centre. */

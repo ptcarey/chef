@@ -80,7 +80,9 @@ Never below 1. Never above 10.
 | Mood | When | Shows |
 |---|---|---|
 | Gross | Any poo | Green lips, tongue out, "BLEURGH!", 🤢 🤮 |
-| Spicy | Any chilli | Red lips, shaking, "HOT HOT HOT!", 🥵 🔥 💨 |
+| Spicy | Any chilli | Steaming mouth, shaking, "HOT HOT HOT!", 🥵 🔥 💨 |
+| Cold | Raw meat (cold grill or missed the grill) | Chattering teeth, blue tint, "BRRR! NOT COOKED!", 🥶 ❄️ 🧊 |
+| Burnt | Burnt meat (hot grill) | Grey wonky mouth, "TOO BURNT!", smoke |
 | Love | 9 or 10 | Big smile, "AMAZING!", 😍 ❤️ |
 | Weird | Pasta, broccoli, donut or a meatball | Wobbly lips, "Huh? Weird!", 🤨 |
 | Happy | 7 or 8 | Smile, "Yum!" |
@@ -111,5 +113,6 @@ Each food is a recipe file: required ingredients, items and penalties, what the 
 | 28/11/2026 | Clean Canvora art for the mouth, hammer, trolley, poo (with a buzzing fly) and donut. Hammer now swings in as a picture. Food piles up in the trolley opening. |
 | 28/11/2026 | Mouth reactions use Canvora pictures: licking lips (love), smile (happy), closed (waiting, meh), gritted teeth (sad, weird, and gross for now). Game images switched to WebP and resized: 2.2 MB down to 340 KB. |
 | 28/11/2026 | Self-updating: the game checks the server for a newer build every minute and on returning to the app, then reloads at the menu (never mid-round). No service worker. |
+| 28/11/2026 | New reactions for raw meat ("BRRR! NOT COOKED!") and burnt meat ("TOO BURNT!"). Order: poo, chilli, raw, burnt, then the score. Raw meat used to just say "Yum!" at 8/10. Sauce shows as a splat in the burger, not the bottle (`stackArt` in the recipe). |
 | 28/11/2026 | Round ends as soon as the burger is complete (all ingredients, and through the grill on grill levels). Many more wrong items: 11, 14 and 16 per level (was about 4 or 5), some arriving beside a good ingredient. |
 | 28/11/2026 | Full Canvora art set in: new buns, patties, meatballs, cheese, tomato, squished tomato, lettuce, sauce, chilli, pasta, broccoli, and the hmm, confused, gross and spicy mouths. Belt bun is the whole bun; burnt meatball uses the cooked picture darkened. |

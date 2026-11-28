@@ -1,7 +1,7 @@
 export type ItemId = string;
 export type Doneness = 'raw' | 'cooked' | 'burnt';
 export type Heat = 'low' | 'medium' | 'high';
-export type Mood = 'love' | 'happy' | 'meh' | 'sad' | 'gross' | 'spicy' | 'weird';
+export type Mood = 'love' | 'happy' | 'meh' | 'sad' | 'gross' | 'spicy' | 'cold' | 'burnt' | 'weird';
 
 /** A drawn placeholder shape, used where an emoji cannot show cooking or squashing. */
 export type Shape = 'bun' | 'patty' | 'meatball';
@@ -17,6 +17,8 @@ export interface ItemDef {
   art?: string;
   /** Little companion image that hovers around the item (the poo's fly). */
   buddy?: string;
+  /** Picture used when the item is built into the food, if different (the sauce bottle becomes a splat of sauce). */
+  stackArt?: string;
   /** Placeholder used when there is no image yet. */
   emoji?: string;
   shape?: Shape;

@@ -9,7 +9,7 @@ All game pieces are now clean Canvora cut-outs in `docs/art/canvora/`:
 - Food: bun, top bun, bottom bun, patty (raw, cooked, burnt), meatball (raw, cooked), cheese, tomato, squished tomato, lettuce, sauce, chilli, pasta, broccoli, donut, poo (with fly).
 - Tools: hammer, trolley.
 
-Still needed: grill station (three heats), kitchen background, logo, app icon. Optional: burnt meatball (the game darkens the cooked one for now).
+Still needed: grill station (three heats), kitchen background, logo, app icon. Optional: burnt meatball (the game darkens the cooked one for now), a freezing mouth (blue lips, chattering teeth, icicles) and a burnt mouth (sooty lips, puff of smoke). For now the game tints the gritted-teeth and confused mouths.
 
 To add or replace art: upload to `docs/art/canvora/` (any name or format), give it the game name, and run `python3 tools/prepare-art.py`. It shrinks originals to 1024 px WebP and deletes near-duplicates.
 

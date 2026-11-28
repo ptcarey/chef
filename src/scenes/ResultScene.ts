@@ -16,6 +16,8 @@ const REACTION: Record<Mood, { text: string; emoji: string[]; sound: () => void 
   sad: { text: 'Not great!', emoji: ['😕'], sound: sfx.hmm },
   weird: { text: 'Huh? Weird!', emoji: ['🤨', '❓'], sound: sfx.hmm },
   spicy: { text: 'HOT HOT HOT!', emoji: ['🥵', '🔥', '💨'], sound: sfx.bleh },
+  cold: { text: 'BRRR! NOT COOKED!', emoji: ['🥶', '❄️', '🧊'], sound: sfx.shiver },
+  burnt: { text: 'TOO BURNT!', emoji: ['😖', '💨', '😵'], sound: sfx.bleh },
   gross: { text: 'BLEURGH!', emoji: ['🤢', '🤮', '💩'], sound: sfx.bleh },
 };
 
@@ -93,7 +95,9 @@ export class ResultScene extends Phaser.Scene {
       y -= 18;
       for (const c of fillings) {
         const def = this.recipe.items[c.id];
-        const layer = drawItem(this, Phaser.Math.Between(-8, 8), 0, def, def.art || !def.emoji ? LAYER_SIZE : 110, c.doneness);
+        // Some things look different once they are in the food (sauce leaves its bottle).
+        const look = def.stackArt ? { ...def, art: def.stackArt } : def;
+        const layer = drawItem(this, Phaser.Math.Between(-8, 8), 0, look, look.art || !look.emoji ? LAYER_SIZE : 110, c.doneness);
         // Flatten top-down pictures a little so they read as layers in a stack.
         if (def.art) layer.setScale(1, 0.62);
         drop(layer, y);
@@ -104,7 +108,8 @@ export class ResultScene extends Phaser.Scene {
       // No bun: a messy pile.
       for (const c of fillings) {
         const def = this.recipe.items[c.id];
-        const layer = drawItem(this, Phaser.Math.Between(-90, 90), 0, def, def.emoji ? 100 : 130, c.doneness);
+        const look = def.stackArt ? { ...def, art: def.stackArt } : def;
+        const layer = drawItem(this, Phaser.Math.Between(-90, 90), 0, look, 130, c.doneness);
         layer.setAngle(Phaser.Math.Between(-30, 30));
         drop(layer, BASE_Y - Phaser.Math.Between(0, 120));
       }
@@ -170,18 +175,26 @@ export class ResultScene extends Phaser.Scene {
     // Until there is a spicy picture, show the open mouth tinted red.
     if (mood === 'spicy' && !mouth.hasFace('spicy')) mouth.open = 0.35;
     r.sound();
+    if (!reduceMotion() && mood === 'cold') {
+      // Teeth chattering.
+      this.tweens.add({ targets: mouth, x: { from: W / 2 - 6, to: W / 2 + 6 }, duration: 40, yoyo: true, repeat: 14, onComplete: () => mouth.setX(W / 2) });
+    }
     if (!reduceMotion() && (mood === 'gross' || mood === 'spicy')) {
       this.tweens.add({ targets: mouth, x: { from: W / 2 - 14, to: W / 2 + 14 }, duration: 60, yoyo: true, repeat: 6, onComplete: () => mouth.setX(W / 2) });
     }
 
-    const text = label(this, W / 2, 640, r.text, 92, '#FFFFFF').setStroke(C.inkCss, 14).setDepth(30).setScale(0);
-    this.tweens.add({ targets: text, scale: 1, duration: 380, ease: 'Back.easeOut' });
+    const text = label(this, W / 2, 640, r.text, 92, '#FFFFFF').setStroke(C.inkCss, 14).setDepth(30);
+    const fit = Math.min(1, 660 / text.width); // long reactions shrink to fit the screen
+    text.setScale(0);
+    this.tweens.add({ targets: text, scale: fit, duration: 380, ease: 'Back.easeOut' });
     r.emoji.forEach((e, i) => {
       this.time.delayedCall(150 + i * 220, () => popup(this, W / 2 + (i - (r.emoji.length - 1) / 2) * 150, 860, e, 100, 220));
     });
-    if (mood === 'gross' || mood === 'spicy') {
+    const extra: Partial<Record<Mood, string>> = { gross: '🤢', spicy: '💨', cold: '❄️', burnt: '💨' };
+    const puff = extra[mood];
+    if (puff) {
       for (let i = 0; i < 5; i++) {
-        this.time.delayedCall(500 + i * 180, () => popup(this, W / 2 + Phaser.Math.Between(-240, 240), 900, mood === 'gross' ? '🤢' : '💨', 70, 260));
+        this.time.delayedCall(500 + i * 180, () => popup(this, W / 2 + Phaser.Math.Between(-240, 240), 900, puff, 70, 260));
       }
     }
 

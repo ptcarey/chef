@@ -35,7 +35,7 @@ export const burger: Recipe = {
       penalty: 1,
     },
     lettuce: { id: 'lettuce', label: 'Lettuce', kind: 'ingredient', art: 'lettuce', emoji: '🥬' },
-    sauce: { id: 'sauce', label: 'Tomato sauce', kind: 'ingredient', art: 'sauce', emoji: '🥫' },
+    sauce: { id: 'sauce', label: 'Tomato sauce', kind: 'ingredient', art: 'sauce', stackArt: 'squished-tomato', emoji: '🥫' },
 
     chilli: { id: 'chilli', label: 'Chilli', kind: 'wrong', art: 'chilli', emoji: '🌶️', penalty: 3, reaction: 'spicy' },
     pasta: { id: 'pasta', label: 'Pasta', kind: 'wrong', art: 'pasta', emoji: '🍝', penalty: 2, reaction: 'weird' },

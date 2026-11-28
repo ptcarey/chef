@@ -57,10 +57,14 @@ export function scoreFood(recipe: Recipe, caught: readonly Caught[]): ScoreResul
   return { score, mood: moodFor(recipe, caught, score, poo !== null), lines };
 }
 
+/** Worst thing first: poo, then chilli, then raw meat, then burnt meat, then the score. */
 function moodFor(recipe: Recipe, caught: readonly Caught[], score: number, hasPoo: boolean): Mood {
   if (hasPoo) return 'gross';
   const reactions = new Set(caught.map((c) => recipe.items[c.id]?.reaction).filter(Boolean));
   if (reactions.has('spicy')) return 'spicy';
+  const cookable = caught.filter((c) => recipe.items[c.id]?.cookable);
+  if (cookable.some((c) => c.doneness === 'raw')) return 'cold';
+  if (cookable.some((c) => c.doneness === 'burnt')) return 'burnt';
   if (score >= 9) return 'love';
   if (reactions.has('weird')) return 'weird';
   if (score >= 7) return 'happy';
