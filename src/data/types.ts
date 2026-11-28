@@ -45,9 +45,7 @@ export interface LevelDef {
   name: string;
   /** Emoji badge on the level button. */
   badge: string;
-  /** Number of things that come down the belt, including any cooking station. */
-  slots: number;
-  /** Seconds between each thing appearing at the top. */
+  /** Seconds between each beat (row of things) appearing at the top. */
   spawnEvery: number;
   /** Belt speed in game pixels per second (game is 720 x 1280). */
   beltSpeed: number;
@@ -56,8 +54,12 @@ export interface LevelDef {
   tools: { id: ItemId; count: number }[];
   /** Grill station position as a fraction of the round (0 to 1). */
   grillAt?: number;
-  /** Share of leftover slots filled with wrong items (the rest get spare ingredients). */
-  wrongShare: number;
+  /** Wrong items that come down on their own beat. */
+  wrongCount: number;
+  /** Wrong items that come down beside a good ingredient, so the player has to pick a lane. */
+  pairCount: number;
+  /** Extra good ingredients on top of the two of each that always come. */
+  spareCount: number;
 }
 
 export interface Recipe {

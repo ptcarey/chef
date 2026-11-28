@@ -18,23 +18,25 @@ Food rides down a conveyor belt. You slide a shopping trolley left and right to 
 2. **Catch:** things come down three lanes. Drag anywhere below the top bar and the trolley follows your finger sideways. Ticks light up on the order bar as each ingredient goes in.
 3. **Cook:** from level 2, a grill station spans the belt with three heats. The trolley cooks whatever meat it holds in the lane it rolls through.
 4. **Smash:** from level 3, meat arrives as meatballs. Catch a hammer and it flattens them into patties, but it also squishes any tomato in the trolley.
-5. **Eat:** the round ends, the burger builds itself from what was caught (in catch order, bun at the bottom and top), the giant mouth rises, eats it, reacts and shows the score.
+5. **Finish:** the round ends as soon as the burger is complete (every ingredient caught and, on a grill level, the trolley has been through the grill). A big tick appears, the rest of the belt clears, and it goes straight to the mouth. If something is missed, the round runs to the end of the belt instead.
+6. **Eat:** the burger builds itself from what was caught (in catch order, bun at the bottom and top), the giant mouth rises, eats it, reacts and shows the score.
 
 ## Levels (burger)
 
-| Level | Name | New idea | Things on belt | Seconds apart | Belt speed |
-|---|---|---|---|---|---|
-| 1 | Catch it! | Catching only. Patties arrive cooked. | 18 | 2.6 | 190 |
-| 2 | Grill it! | Patties arrive raw. Grill at the halfway point. | 20 | 2.4 | 205 |
-| 3 | Smash it! | Meatballs plus 2 hammers, then the grill. | 22 | 2.3 | 220 |
+| Level | Name | New idea | Wrong items (alone + beside a good one) | Seconds per beat | Belt speed | Full length |
+|---|---|---|---|---|---|---|
+| 1 | Catch it! | Catching only. Patties arrive cooked. | 8 + 3 = 11 | 2.3 | 190 | about 48 s |
+| 2 | Grill it! | Patties arrive raw. Grill at the halfway point. | 9 + 5 = 14 | 2.2 | 205 | about 51 s |
+| 3 | Smash it! | Meatballs plus 2 hammers, then the grill. | 9 + 7 = 16 | 2.1 | 220 | about 53 s |
 
-Finishing any round unlocks the next level.
+Every level also has 1 spare ingredient. Rounds usually end earlier, when the burger is complete. Finishing any round unlocks the next level.
 
 ## Round rules
 
 - Every required ingredient appears at least twice (once in each half), so a miss gets a second chance.
 - Meat always comes before the grill. Hammers come after the first meatball and before the grill.
-- Leftover slots are about 70% wrong items, 30% spare ingredients.
+- Each level sets how many wrong items come on their own beat and how many come beside a good ingredient in another lane (a "pair"), so the player has to choose a lane.
+- Never two things in the same lane on the same beat.
 - At most 2 poos per round.
 
 ## Grill
@@ -109,4 +111,5 @@ Each food is a recipe file: required ingredients, items and penalties, what the 
 | 28/11/2026 | Clean Canvora art for the mouth, hammer, trolley, poo (with a buzzing fly) and donut. Hammer now swings in as a picture. Food piles up in the trolley opening. |
 | 28/11/2026 | Mouth reactions use Canvora pictures: licking lips (love), smile (happy), closed (waiting, meh), gritted teeth (sad, weird, and gross for now). Game images switched to WebP and resized: 2.2 MB down to 340 KB. |
 | 28/11/2026 | Self-updating: the game checks the server for a newer build every minute and on returning to the app, then reloads at the menu (never mid-round). No service worker. |
+| 28/11/2026 | Round ends as soon as the burger is complete (all ingredients, and through the grill on grill levels). Many more wrong items: 11, 14 and 16 per level (was about 4 or 5), some arriving beside a good ingredient. |
 | 28/11/2026 | Full Canvora art set in: new buns, patties, meatballs, cheese, tomato, squished tomato, lettuce, sauce, chilli, pasta, broccoli, and the hmm, confused, gross and spicy mouths. Belt bun is the whole bun; burnt meatball uses the cooked picture darkened. |

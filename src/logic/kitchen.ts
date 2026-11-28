@@ -39,3 +39,19 @@ export function satisfied(recipe: Recipe, caught: readonly Caught[]): Set<ItemId
   }
   return out;
 }
+
+/**
+ * The round can end early once the food is finished: every required
+ * ingredient is in the trolley and, on a grill level, the trolley has been
+ * through the grill.
+ */
+export function isRoundComplete(
+  recipe: Recipe,
+  caught: readonly Caught[],
+  level: { grillAt?: number },
+  grillDone: boolean,
+): boolean {
+  const have = satisfied(recipe, caught);
+  if (!recipe.required.every((id) => have.has(id))) return false;
+  return level.grillAt === undefined || grillDone;
+}

@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { burger } from '../data/burger';
 import type { Caught, Heat, ItemId, LevelDef, Recipe } from '../data/types';
-import { applyGrill, applyHammer, satisfied } from '../logic/kitchen';
+import { applyGrill, applyHammer, isRoundComplete, satisfied } from '../logic/kitchen';
 import { buildSchedule, type Slot } from '../logic/schedule';
 import { drawItem, drawTrolley, emojiText, fitImage, iconButton, label, popup, reduceMotion, TROLLEY_W } from '../game/art';
 import { isMuted, sfx, toggleMute } from '../game/sfx';
@@ -35,6 +35,7 @@ export class PlayScene extends Phaser.Scene {
   private nextSlot = 0;
   private running = false;
   private finished = false;
+  private grillDone = false;
   private speed = 0;
   private trolley!: Phaser.GameObjects.Container;
   private contents!: Phaser.GameObjects.Container;
@@ -57,6 +58,7 @@ export class PlayScene extends Phaser.Scene {
     this.nextSlot = 0;
     this.running = false;
     this.finished = false;
+    this.grillDone = false;
     this.speed = this.level.beltSpeed;
     this.targetX = W / 2;
     this.ticks = new Map();
@@ -255,11 +257,16 @@ export class PlayScene extends Phaser.Scene {
     const travel = this.speed * dt;
     this.belt.tilePositionY -= travel;
 
-    while (this.nextSlot < this.schedule.length && this.t >= this.nextSlot * this.level.spawnEvery) {
+    while (
+      !this.finished &&
+      this.nextSlot < this.schedule.length &&
+      this.t >= this.schedule[this.nextSlot].beat * this.level.spawnEvery
+    ) {
       this.spawn(this.schedule[this.nextSlot]);
       this.nextSlot++;
     }
-    this.drawProgress(Math.min(1, this.t / (this.schedule.length * this.level.spawnEvery)));
+    const beats = (this.schedule[this.schedule.length - 1]?.beat ?? 0) + 1;
+    if (!this.finished) this.drawProgress(Math.min(1, this.t / (beats * this.level.spawnEvery)));
 
     for (const m of this.moving) {
       m.obj.y += travel;
@@ -348,6 +355,7 @@ export class PlayScene extends Phaser.Scene {
       popup(this, this.trolley.x, TROLLEY_Y - 60, '✨', 60);
     }
     this.refresh();
+    this.checkComplete();
   }
 
   private hammerTime() {
@@ -375,6 +383,7 @@ export class PlayScene extends Phaser.Scene {
         }
         if (r.changed.length === 0) popup(this, this.trolley.x, TROLLEY_Y - 60, '💥');
         this.refresh();
+        this.checkComplete();
         this.tweens.add({ targets: hammer, alpha: 0, duration: 300, delay: 150, onComplete: () => hammer.destroy() });
       },
     });
@@ -386,6 +395,7 @@ export class PlayScene extends Phaser.Scene {
     const heat = heats[lane];
     const hadMeat = this.caught.some((c) => this.recipe.items[c.id]?.cookable);
     this.caught = applyGrill(this.recipe, this.caught, heat);
+    this.grillDone = true;
     sfx.sizzle();
     for (let i = 0; i < 4; i++) {
       this.time.delayedCall(i * 120, () =>
@@ -398,6 +408,7 @@ export class PlayScene extends Phaser.Scene {
       this.time.delayedCall(350, () => popup(this, this.trolley.x, TROLLEY_Y - 90, face, 90));
     }
     this.refresh();
+    this.checkComplete();
   }
 
   private wobbleTrolley() {
@@ -422,6 +433,32 @@ export class PlayScene extends Phaser.Scene {
       if (on && tick.scale === 0) this.tweens.add({ targets: tick, scale: 1, duration: 250, ease: 'Back.easeOut' });
       if (!on && tick.scale > 0) tick.setScale(0);
     }
+  }
+
+  /** Food is finished: clear the belt, celebrate, and go straight to the mouth. */
+  private checkComplete() {
+    if (this.finished || !isRoundComplete(this.recipe, this.caught, this.level, this.grillDone)) return;
+    this.drawProgress(1);
+    for (const m of this.moving) {
+      if (m.done) continue;
+      m.done = true;
+      this.tweens.add({ targets: m.obj, alpha: 0, scale: 0.6, duration: 300, onComplete: () => m.obj.destroy() });
+    }
+    this.nextSlot = this.schedule.length;
+    this.time.delayedCall(250, () => {
+      sfx.yay();
+      const done = this.add.container(W / 2, 560, [
+        this.add.circle(0, 0, 110, C.teal).setStrokeStyle(10, C.ink),
+        label(this, 0, 6, '✓', 150, '#FFFFFF'),
+      ]);
+      done.setDepth(60).setScale(0);
+      this.tweens.add({ targets: done, scale: 1, duration: 350, ease: 'Back.easeOut' });
+      this.tweens.add({ targets: done, alpha: 0, duration: 300, delay: 1100 });
+      for (let i = 0; i < 6; i++) {
+        this.time.delayedCall(i * 90, () => popup(this, W / 2 + Phaser.Math.Between(-220, 220), 640, ['✨', '⭐', '🎉'][i % 3], 70, 180));
+      }
+    });
+    this.finish();
   }
 
   private finish() {
