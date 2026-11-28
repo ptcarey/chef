@@ -1,0 +1,73 @@
+export type ItemId = string;
+export type Doneness = 'raw' | 'cooked' | 'burnt';
+export type Heat = 'low' | 'medium' | 'high';
+export type Mood = 'love' | 'happy' | 'meh' | 'sad' | 'gross' | 'spicy' | 'weird';
+
+/** A drawn placeholder shape, used where an emoji cannot show cooking or squashing. */
+export type Shape = 'bun' | 'patty' | 'meatball';
+
+export interface ItemDef {
+  id: ItemId;
+  label: string;
+  kind: 'ingredient' | 'wrong' | 'tool';
+  /** Placeholder art until the real images are ready. */
+  emoji?: string;
+  shape?: Shape;
+  /** Required ingredient this item counts as. Defaults to its own id. */
+  satisfies?: ItemId;
+  /** Points taken off for each one that ends up in the food. */
+  penalty?: number;
+  /** Any one of these in the food drops the score straight to 1. */
+  autoOne?: boolean;
+  /** How the mouth reacts when this is the worst thing it tastes. */
+  reaction?: Mood;
+  /** Can be cooked by a grill or oven. */
+  cookable?: boolean;
+  /** Visual squash for flattened items (1 = normal height). */
+  squashY?: number;
+}
+
+export interface WrongPick {
+  id: ItemId;
+  weight: number;
+  maxPerRound?: number;
+}
+
+export interface LevelDef {
+  id: number;
+  name: string;
+  /** Emoji badge on the level button. */
+  badge: string;
+  /** Number of things that come down the belt, including any cooking station. */
+  slots: number;
+  /** Seconds between each thing appearing at the top. */
+  spawnEvery: number;
+  /** Belt speed in game pixels per second (game is 720 x 1280). */
+  beltSpeed: number;
+  /** What the meat arrives as on this level. */
+  meat: { id: ItemId; doneness: Doneness; count: number };
+  tools: { id: ItemId; count: number }[];
+  /** Grill station position as a fraction of the round (0 to 1). */
+  grillAt?: number;
+  /** Share of leftover slots filled with wrong items (the rest get spare ingredients). */
+  wrongShare: number;
+}
+
+export interface Recipe {
+  id: string;
+  name: string;
+  /** Ingredients the mouth expects, in build order (bottom to top). */
+  required: ItemId[];
+  items: Record<ItemId, ItemDef>;
+  /** What the hammer turns each item into. Items not listed are not affected. */
+  hammer: Record<ItemId, ItemId>;
+  wrongPool: WrongPick[];
+  cookPenalty: { raw: number; burnt: number };
+  levels: LevelDef[];
+}
+
+/** Something in the trolley. */
+export interface Caught {
+  id: ItemId;
+  doneness?: Doneness;
+}

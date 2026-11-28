@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers static assets. No Worker script: the game is fully static.
+  // Custom domain chef.dusty.games is added later in the Cloudflare dashboard.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chef",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
