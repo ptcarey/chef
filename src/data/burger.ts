@@ -9,12 +9,13 @@ export const burger: Recipe = {
   name: 'Burger',
   required: ['bun', 'patty', 'cheese', 'tomato', 'lettuce', 'sauce'],
   items: {
-    bun: { id: 'bun', label: 'Bun', kind: 'ingredient', art: 'bun-top', shape: 'bun' },
+    bun: { id: 'bun', label: 'Bun', kind: 'ingredient', art: 'bun', shape: 'bun' },
     patty: { id: 'patty', label: 'Patty', kind: 'ingredient', art: 'patty', shape: 'patty', cookable: true },
     meatball: {
       id: 'meatball',
       label: 'Meatball',
       kind: 'ingredient',
+      art: 'meatball',
       shape: 'meatball',
       cookable: true,
       satisfies: 'patty',
@@ -27,7 +28,7 @@ export const burger: Recipe = {
       id: 'squishedTomato',
       label: 'Squished tomato',
       kind: 'ingredient',
-      art: 'tomato',
+      art: 'squished-tomato',
       emoji: '🍅',
       squashY: 0.4,
       satisfies: 'tomato',
@@ -38,7 +39,7 @@ export const burger: Recipe = {
 
     chilli: { id: 'chilli', label: 'Chilli', kind: 'wrong', art: 'chilli', emoji: '🌶️', penalty: 3, reaction: 'spicy' },
     pasta: { id: 'pasta', label: 'Pasta', kind: 'wrong', art: 'pasta', emoji: '🍝', penalty: 2, reaction: 'weird' },
-    broccoli: { id: 'broccoli', label: 'Broccoli', kind: 'wrong', emoji: '🥦', penalty: 2, reaction: 'weird' },
+    broccoli: { id: 'broccoli', label: 'Broccoli', kind: 'wrong', art: 'broccoli', emoji: '🥦', penalty: 2, reaction: 'weird' },
     donut: { id: 'donut', label: 'Donut', kind: 'wrong', art: 'donut', emoji: '🍩', penalty: 2, reaction: 'weird' },
     poo: { id: 'poo', label: 'Poo', kind: 'wrong', art: 'poo', buddy: 'fly', emoji: '💩', autoOne: true, reaction: 'gross' },
 

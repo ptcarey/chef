@@ -109,3 +109,4 @@ Each food is a recipe file: required ingredients, items and penalties, what the 
 | 28/11/2026 | Clean Canvora art for the mouth, hammer, trolley, poo (with a buzzing fly) and donut. Hammer now swings in as a picture. Food piles up in the trolley opening. |
 | 28/11/2026 | Mouth reactions use Canvora pictures: licking lips (love), smile (happy), closed (waiting, meh), gritted teeth (sad, weird, and gross for now). Game images switched to WebP and resized: 2.2 MB down to 340 KB. |
 | 28/11/2026 | Self-updating: the game checks the server for a newer build every minute and on returning to the app, then reloads at the menu (never mid-round). No service worker. |
+| 28/11/2026 | Full Canvora art set in: new buns, patties, meatballs, cheese, tomato, squished tomato, lettuce, sauce, chilli, pasta, broccoli, and the hmm, confused, gross and spicy mouths. Belt bun is the whole bun; burnt meatball uses the cooked picture darkened. |

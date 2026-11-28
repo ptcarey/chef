@@ -4,19 +4,14 @@ Art for Chef. The game currently uses emoji and drawn placeholders, so each imag
 
 ## Status (28/11/2026)
 
-Done, cut from concept 01 (`docs/art/concept-01.webp`): top bun, bottom bun, patty (raw and burnt made by recolouring), cheese, tomato, lettuce, sauce, chilli, pasta, poo, open mouth, trolley.
+All game pieces are now clean Canvora cut-outs in `docs/art/canvora/`:
+- Mouths: open, closed, smile, licking lips, gritted teeth, hmm, confused, gross, spicy.
+- Food: bun, top bun, bottom bun, patty (raw, cooked, burnt), meatball (raw, cooked), cheese, tomato, squished tomato, lettuce, sauce, chilli, pasta, broccoli, donut, poo (with fly).
+- Tools: hammer, trolley.
 
-Done as clean cut-outs (`docs/art/canvora/`): open mouth, closed mouth, smile, licking lips, gritted teeth, hammer, empty trolley, poo with fly, donut.
+Still needed: grill station (three heats), kitchen background, logo, app icon. Optional: burnt meatball (the game darkens the cooked one for now).
 
-Made in Canvora but not yet received as files (resend): gross mouth (green, tongue out), spicy mouth (steam), confused mouth, slightly open "hmm" mouth, top bun, whole bun, bottom bun, raw / cooked / burnt patty, raw / cooked meatball, tomato slice, squished tomato, melted cheese, broccoli, pasta, chilli, sauce bottle, lettuce. Save each as `docs/art/canvora/<name>.webp` (names: mouth-gross, mouth-spicy, mouth-confused, mouth-hmm, bun-top, bun, bun-bottom, patty-raw, patty-cooked, patty-burnt, meatball-raw, meatball-cooked, tomato, squished-tomato, cheese, broccoli, pasta, chilli, sauce, lettuce) and run `python3 tools/prepare-art.py`. It converts and shrinks the originals to 1024 px WebP and deletes near-duplicates automatically.
-
-Still needed, in priority order:
-1. **Broccoli** and **meatball** (raw and cooked).
-2. **Mouth expressions**: closed happy smile, licking lips, flat unimpressed, frown, grossed out (green, tongue out), too spicy (red, O shape), confused (wonky). Same lips as the open mouth.
-3. **Grill station**, kitchen background, logo and app icon.
-4. Optional: cleaner versions of the concept pieces (buns, patty, cheese, tomato, lettuce, sauce, chilli, pasta) at the same quality as the new cut-outs.
-
-Tip from concept 01: ask for one item per image, filling the square. The game sets the size, so the item's size in the picture does not matter.
+To add or replace art: upload to `docs/art/canvora/` (any name or format), give it the game name, and run `python3 tools/prepare-art.py`. It shrinks originals to 1024 px WebP and deletes near-duplicates.
 
 ## How to use these
 

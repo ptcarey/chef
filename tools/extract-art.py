@@ -2,6 +2,7 @@
 # Usage: python3 tools/extract-art.py docs/art/concept-01.webp <work-dir> src/assets/art
 # Needs: pip install numpy scipy pillow. Crop boxes are for concept-01 only.
 import numpy as np, sys
+from pathlib import Path
 from PIL import Image, ImageFilter
 from scipy import ndimage as ndi
 
@@ -142,7 +143,11 @@ if GAME:
         'pasta': 200, 'patty-cooked': 200, 'patty-raw': 200, 'patty-burnt': 200,
         'sauce': 200, 'tomato': 200,
     }
+    canvora = Path(__file__).resolve().parent.parent / 'docs/art/canvora'
     for name, max_w in sizes.items():
+        # A clean Canvora cut-out always wins over a piece cut from the concept.
+        if (canvora / f'{name}.webp').exists():
+            continue
         img = Image.open(f'{OUT}/{name}.png')
         s = max_w / max(img.size)
         if s < 1:

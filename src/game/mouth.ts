@@ -28,7 +28,7 @@ const FACE_ART: Record<Face, { key: string; tint?: number }[]> = {
 };
 
 /** Pictures with extra bits above or below the lips (steam, a long tongue) sit off-centre. */
-const ORIGIN_Y: Record<string, number> = { 'mouth-spicy': 0.62, 'mouth-gross': 0.4 };
+const ORIGIN_Y: Record<string, number> = { 'mouth-spicy': 0.65, 'mouth-gross': 0.33 };
 
 /**
  * The giant mouth. Uses the 'mouth-open' image when it is open (squashed for

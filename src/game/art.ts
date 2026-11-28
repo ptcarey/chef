@@ -32,11 +32,17 @@ export function label(scene: Phaser.Scene, x: number, y: number, text: string, s
     .setOrigin(0.5);
 }
 
-/** Image key for an item, including doneness for cookable items. Null if not loaded. */
-export function artKey(scene: Phaser.Scene, def: ItemDef, doneness?: Doneness): string | null {
+/**
+ * Image for an item, including doneness for cookable items. Null if not loaded.
+ * A burnt item with no burnt picture uses the cooked one, darkened.
+ */
+export function artKey(scene: Phaser.Scene, def: ItemDef, doneness?: Doneness): { key: string; tint?: number } | null {
   if (!def.art) return null;
-  const key = def.cookable ? `${def.art}-${doneness ?? 'cooked'}` : def.art;
-  return scene.textures.exists(key) ? key : null;
+  if (!def.cookable) return scene.textures.exists(def.art) ? { key: def.art } : null;
+  const key = `${def.art}-${doneness ?? 'cooked'}`;
+  if (scene.textures.exists(key)) return { key };
+  if (doneness === 'burnt' && scene.textures.exists(`${def.art}-cooked`)) return { key: `${def.art}-cooked`, tint: 0x4a4a4a };
+  return null;
 }
 
 /** An image scaled to fit inside a size x size box. */
@@ -55,10 +61,10 @@ export function drawItem(
   doneness?: Doneness,
 ): Phaser.GameObjects.Container {
   const c = scene.add.container(x, y);
-  const key = artKey(scene, def, doneness);
-  if (key) {
-    const img = fitImage(scene, 0, 0, key, size);
-    if (def.squashY) img.setScale(img.scaleX * 1.2, img.scaleY * def.squashY);
+  const art = artKey(scene, def, doneness);
+  if (art) {
+    const img = fitImage(scene, 0, 0, art.key, size);
+    if (art.tint) img.setTint(art.tint);
     c.add(img);
     if (def.buddy && scene.textures.exists(def.buddy)) addBuddy(scene, c, def.buddy, size);
   } else if (def.shape === 'bun') {

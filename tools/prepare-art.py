@@ -39,7 +39,8 @@ def save(img: Image.Image, name: str, max_side: int) -> None:
     arr[..., 3] = np.where(arr[..., 3] < 16, 0, arr[..., 3])
     img = Image.fromarray(arr)
     img = img.crop(img.getbbox())
-    s = max_side / max(img.size)
+    # Mouths are shown at a fixed width, so size them by width (the spicy one is tall).
+    s = max_side / (img.width if name.startswith('mouth-') else max(img.size))
     if s < 1:
         img = img.resize((round(img.width * s), round(img.height * s)), Image.LANCZOS)
     # WebP keeps the game light: roughly a tenth of the PNG size with transparency intact.
