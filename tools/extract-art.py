@@ -136,14 +136,15 @@ recolour(patty, burnt).save(f'{OUT}/patty-burnt.png')
 
 GAME = sys.argv[3] if len(sys.argv) > 3 else None
 if GAME:
+    # Only pieces not yet replaced by clean Canvora cut-outs (tools/prepare-art.py).
     sizes = {
-        'bun-top': 240, 'bun-bottom': 240, 'cheese': 240, 'chilli': 220, 'lettuce': 260,
-        'pasta': 240, 'patty-cooked': 240, 'patty-raw': 240, 'patty-burnt': 240,
-        'poo': 240, 'sauce': 240, 'tomato': 240, 'mouth-open': 640, 'trolley': 420,
+        'bun-top': 200, 'bun-bottom': 200, 'cheese': 200, 'chilli': 200, 'lettuce': 200,
+        'pasta': 200, 'patty-cooked': 200, 'patty-raw': 200, 'patty-burnt': 200,
+        'sauce': 200, 'tomato': 200,
     }
     for name, max_w in sizes.items():
         img = Image.open(f'{OUT}/{name}.png')
         s = max_w / max(img.size)
         if s < 1:
             img = img.resize((round(img.width * s), round(img.height * s)), Image.LANCZOS)
-        img.save(f'{GAME}/{name}.png', optimize=True)
+        img.save(f'{GAME}/{name}.webp', 'WEBP', quality=80, method=6)

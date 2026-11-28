@@ -107,3 +107,4 @@ Each food is a recipe file: required ingredients, items and penalties, what the 
 | 28/11/2026 | First design and playable prototype: burger, 3 levels, grill, hammer, scoring out of 10. |
 | 28/11/2026 | First real art cut from Canvora concept 01 (bun, patty raw/cooked/burnt, cheese, tomato, lettuce, sauce, chilli, pasta, poo, trolley, open mouth). Belt widened to 620 of 720 with a teal and hazard-stripe frame. Items 104 px, trolley 200 px, catch zone 86 px either side so the trolley can sit between lanes and dodge. Capped at 30 fps to save battery. |
 | 28/11/2026 | Clean Canvora art for the mouth, hammer, trolley, poo (with a buzzing fly) and donut. Hammer now swings in as a picture. Food piles up in the trolley opening. |
+| 28/11/2026 | Mouth reactions use Canvora pictures: licking lips (love), smile (happy), closed (waiting, meh), gritted teeth (sad, weird, and gross for now). Game images switched to WebP and resized: 2.2 MB down to 340 KB. |

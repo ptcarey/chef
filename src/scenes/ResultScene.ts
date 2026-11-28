@@ -26,6 +26,7 @@ export class ResultScene extends Phaser.Scene {
   private level!: LevelDef;
   private caught: Caught[] = [];
   private result!: ScoreResult;
+  private mouth?: Mouth;
 
   constructor() {
     super('Result');
@@ -51,7 +52,8 @@ export class ResultScene extends Phaser.Scene {
     counter.fillStyle(0xb57f45, 1).fillRect(0, 860, W, 12);
 
     const food = this.buildFood();
-    const mouth = new Mouth(this, W / 2, H + 260, 560).setDepth(5);
+    const mouth = new Mouth(this, W / 2, H + 260, 500).setDepth(5);
+    this.mouth = mouth;
 
     const steps = food.list.length;
     this.time.delayedCall(Math.min(2000, steps * 200) + 600, () => this.eat(food, mouth));
@@ -162,8 +164,9 @@ export class ResultScene extends Phaser.Scene {
   private react(mouth: Mouth) {
     const { mood, score, lines } = this.result;
     const r = REACTION[mood];
-    mouth.setFace(mood === 'spicy' ? 'spicy' : mood);
-    if (mood === 'spicy') mouth.open = 0.35;
+    mouth.setFace(mood);
+    // Until there is a spicy picture, show the open mouth tinted red.
+    if (mood === 'spicy' && !mouth.hasFace('spicy')) mouth.open = 0.35;
     r.sound();
     if (!reduceMotion() && (mood === 'gross' || mood === 'spicy')) {
       this.tweens.add({ targets: mouth, x: { from: W / 2 - 14, to: W / 2 + 14 }, duration: 60, yoyo: true, repeat: 6, onComplete: () => mouth.setX(W / 2) });
@@ -231,6 +234,8 @@ export class ResultScene extends Phaser.Scene {
   }
 
   private showButtons() {
+    // Make room for the buttons under the mouth.
+    if (this.mouth) this.tweens.add({ targets: this.mouth, y: 930, scale: 0.85, duration: 300, ease: 'Sine.easeOut' });
     const next = this.recipe.levels.find((l) => l.id === this.level.id + 1);
     const buttons: [string, () => void, number][] = [
       ['🏠', () => this.scene.start('Menu'), C.white],
@@ -239,10 +244,10 @@ export class ResultScene extends Phaser.Scene {
     if (next) buttons.push(['▶️', () => this.scene.start('Play', { levelId: next.id }), C.teal]);
     buttons.forEach(([emoji, fn, fill], i) => {
       const x = W / 2 + (i - (buttons.length - 1) / 2) * 170;
-      const b = iconButton(this, x, 1205, emoji, () => {
+      const b = iconButton(this, x, 1210, emoji, () => {
         sfx.tap();
         fn();
-      }, 130, fill);
+      }, 120, fill);
       b.container.setDepth(40).setScale(0);
       this.tweens.add({ targets: b.container, scale: 1, duration: 300, delay: i * 120, ease: 'Back.easeOut' });
     });

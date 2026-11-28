@@ -11,6 +11,26 @@ const TONGUE = 0xff8fa3;
 const TINT: Partial<Record<Face, number>> = { gross: 0xa8e07a, spicy: 0xffa08a };
 
 /**
+ * Closed-mouth pictures for each face, best first. The first one that is
+ * loaded wins, so dropping in a new picture (for example mouth-gross.png)
+ * upgrades that face with no code change. A tint is only used when the
+ * picture is a stand-in.
+ */
+const FACE_ART: Record<Face, { key: string; tint?: number }[]> = {
+  neutral: [{ key: 'mouth-closed' }],
+  happy: [{ key: 'mouth-smile' }],
+  love: [{ key: 'mouth-lick' }, { key: 'mouth-smile' }],
+  meh: [{ key: 'mouth-hmm' }, { key: 'mouth-closed' }],
+  sad: [{ key: 'mouth-sad' }, { key: 'mouth-grimace' }, { key: 'mouth-closed' }],
+  weird: [{ key: 'mouth-confused' }, { key: 'mouth-grimace' }],
+  gross: [{ key: 'mouth-gross' }, { key: 'mouth-grimace' }],
+  spicy: [{ key: 'mouth-spicy' }],
+};
+
+/** Pictures with extra bits above or below the lips (steam, a long tongue) sit off-centre. */
+const ORIGIN_Y: Record<string, number> = { 'mouth-spicy': 0.62, 'mouth-gross': 0.4 };
+
+/**
  * The giant mouth. Uses the 'mouth-open' image when it is open (squashed for
  * chomping) and drawn lips for closed expressions until the full expression
  * set arrives from Canvora.
@@ -18,6 +38,7 @@ const TINT: Partial<Record<Face, number>> = { gross: 0xa8e07a, spicy: 0xffa08a }
 export class Mouth extends Phaser.GameObjects.Container {
   private g: Phaser.GameObjects.Graphics;
   private img: Phaser.GameObjects.Image | null = null;
+  private faceImg: Phaser.GameObjects.Image | null = null;
   private imgScale = 1;
   private _open = 0;
   private _face: Face = 'neutral';
@@ -35,6 +56,10 @@ export class Mouth extends Phaser.GameObjects.Container {
       this.imgScale = mw / this.img.width;
       this.add(this.img);
     }
+    if (scene.textures.exists('mouth-closed')) {
+      this.faceImg = scene.add.image(0, 0, 'mouth-closed');
+      this.add(this.faceImg);
+    }
     this.add(this.g);
     scene.add.existing(this);
     this.redraw();
@@ -46,6 +71,12 @@ export class Mouth extends Phaser.GameObjects.Container {
   set open(v: number) {
     this._open = Phaser.Math.Clamp(v, 0, 1);
     this.redraw();
+  }
+
+  /** True when this face has its own picture (not a stand-in). */
+  hasFace(face: Face): boolean {
+    const first = FACE_ART[face][0];
+    return !first.tint && this.scene.textures.exists(first.key);
   }
 
   setFace(face: Face) {
@@ -62,6 +93,18 @@ export class Mouth extends Phaser.GameObjects.Container {
     const thick = w * 0.07;
     g.clear();
     this.img?.setVisible(false);
+    this.faceImg?.setVisible(false);
+
+    if (this._open < 0.12 && this.faceImg) {
+      const art = FACE_ART[this._face].find((a) => this.scene.textures.exists(a.key));
+      if (art) {
+        this.faceImg.setTexture(art.key).setOrigin(0.5, ORIGIN_Y[art.key] ?? 0.5).setVisible(true);
+        this.faceImg.setScale(w / this.faceImg.width);
+        if (art.tint) this.faceImg.setTint(art.tint);
+        else this.faceImg.clearTint();
+        return;
+      }
+    }
 
     if (this._open < 0.12) {
       const curve = (cy: number, wobble = 0) => {

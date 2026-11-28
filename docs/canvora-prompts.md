@@ -6,7 +6,9 @@ Art for Chef. The game currently uses emoji and drawn placeholders, so each imag
 
 Done, cut from concept 01 (`docs/art/concept-01.webp`): top bun, bottom bun, patty (raw and burnt made by recolouring), cheese, tomato, lettuce, sauce, chilli, pasta, poo, open mouth, trolley.
 
-Done as clean cut-outs (`docs/art/canvora/`): open mouth, hammer, empty trolley, poo with fly, donut.
+Done as clean cut-outs (`docs/art/canvora/`): open mouth, closed mouth, smile, licking lips, gritted teeth, hammer, empty trolley, poo with fly, donut.
+
+Made in Canvora but not yet received as files (resend): gross mouth (green, tongue out), spicy mouth (steam), confused mouth, slightly open "hmm" mouth, top bun, whole bun, bottom bun, raw / cooked / burnt patty, raw / cooked meatball, tomato slice, squished tomato, melted cheese, broccoli, pasta, chilli, sauce bottle, lettuce. Save each as `docs/art/canvora/<name>.webp` (names: mouth-gross, mouth-spicy, mouth-confused, mouth-hmm, bun-top, bun, bun-bottom, patty-raw, patty-cooked, patty-burnt, meatball-raw, meatball-cooked, tomato, squished-tomato, cheese, broccoli, pasta, chilli, sauce, lettuce) and run `python3 tools/prepare-art.py`.
 
 Still needed, in priority order:
 1. **Broccoli** and **meatball** (raw and cooked).

@@ -33,8 +33,8 @@ Unrelated to any FinCoach project. No financial or compliance framing applies he
 - Respect `prefers-reduced-motion` (no camera shake).
 - Font: Baloo 2 variable via `@fontsource-variable/baloo-2` (SIL OFL 1.1).
 - Frame rate is capped at 30 fps (`fps.limit` in `src/main.ts`) with a low-power renderer, to save battery and stop phones heating up. Do not raise it without a reason.
-- Art: every PNG in `src/assets/art/` loads as a texture named after its file. Items point to art with `art` in the recipe; cookable items add the doneness (`patty-raw`, `patty-cooked`, `patty-burnt`). Items with no art fall back to emoji or drawn shapes in `src/game/art.ts`.
-- Art sources: clean Canvora cut-outs go in `docs/art/canvora/` and are trimmed and resized by `tools/prepare-art.py`; pieces cut from the concept image `docs/art/concept-01.webp` come from `tools/extract-art.py`. Both need numpy, scipy and pillow. Still placeholder: broccoli (emoji), meatball, grill station and closed mouth expressions (drawn).
+- Art: every WebP (or PNG) in `src/assets/art/` loads as a texture named after its file. Keep game images light: WebP, sized to about 2x how big they appear (items 200 px, mouths 560 px). The whole art folder is about 340 KB; keep it under 1 MB. Items point to art with `art` in the recipe; cookable items add the doneness (`patty-raw`, `patty-cooked`, `patty-burnt`). Items with no art fall back to emoji or drawn shapes in `src/game/art.ts`.
+- Art sources: clean Canvora cut-outs go in `docs/art/canvora/` and are trimmed and resized by `tools/prepare-art.py`; pieces cut from the concept image `docs/art/concept-01.webp` come from `tools/extract-art.py`. Both need numpy, scipy and pillow. Still placeholder: broccoli (emoji), meatball and grill station (drawn). Mouth faces fall back to the nearest picture until their own arrives (see `FACE_ART` in `src/game/mouth.ts`).
 - Sounds are synthesised in `src/game/sfx.ts` until a CC0 pack is added.
 
 ## Writing conventions
