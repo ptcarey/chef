@@ -39,10 +39,10 @@ export const burger: Recipe = {
     chilli: { id: 'chilli', label: 'Chilli', kind: 'wrong', art: 'chilli', emoji: '🌶️', penalty: 3, reaction: 'spicy' },
     pasta: { id: 'pasta', label: 'Pasta', kind: 'wrong', art: 'pasta', emoji: '🍝', penalty: 2, reaction: 'weird' },
     broccoli: { id: 'broccoli', label: 'Broccoli', kind: 'wrong', emoji: '🥦', penalty: 2, reaction: 'weird' },
-    donut: { id: 'donut', label: 'Donut', kind: 'wrong', emoji: '🍩', penalty: 2, reaction: 'weird' },
-    poo: { id: 'poo', label: 'Poo', kind: 'wrong', art: 'poo', emoji: '💩', autoOne: true, reaction: 'gross' },
+    donut: { id: 'donut', label: 'Donut', kind: 'wrong', art: 'donut', emoji: '🍩', penalty: 2, reaction: 'weird' },
+    poo: { id: 'poo', label: 'Poo', kind: 'wrong', art: 'poo', buddy: 'fly', emoji: '💩', autoOne: true, reaction: 'gross' },
 
-    hammer: { id: 'hammer', label: 'Hammer', kind: 'tool', emoji: '🔨' },
+    hammer: { id: 'hammer', label: 'Hammer', kind: 'tool', art: 'hammer', emoji: '🔨' },
   },
   hammer: {
     meatball: 'patty',

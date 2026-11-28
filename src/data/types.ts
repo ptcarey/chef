@@ -15,6 +15,8 @@ export interface ItemDef {
    * art 'patty' uses patty-raw, patty-cooked and patty-burnt.
    */
   art?: string;
+  /** Little companion image that hovers around the item (the poo's fly). */
+  buddy?: string;
   /** Placeholder used when there is no image yet. */
   emoji?: string;
   shape?: Shape;

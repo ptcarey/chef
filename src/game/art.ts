@@ -60,6 +60,7 @@ export function drawItem(
     const img = fitImage(scene, 0, 0, key, size);
     if (def.squashY) img.setScale(img.scaleX * 1.2, img.scaleY * def.squashY);
     c.add(img);
+    if (def.buddy && scene.textures.exists(def.buddy)) addBuddy(scene, c, def.buddy, size);
   } else if (def.shape === 'bun') {
     c.add(drawBun(scene, size, 'whole'));
   } else if (def.shape === 'patty') {
@@ -72,6 +73,19 @@ export function drawItem(
     c.add(t);
   }
   return c;
+}
+
+/** A small companion that buzzes around an item. Tweens stop when the item is destroyed. */
+function addBuddy(scene: Phaser.Scene, c: Phaser.GameObjects.Container, key: string, size: number) {
+  const bx = size * 0.42;
+  const by = -size * 0.42;
+  const fly = fitImage(scene, bx, by, key, size * 0.38);
+  c.add(fly);
+  const tweens = [
+    scene.tweens.add({ targets: fly, x: bx - size * 0.18, duration: 520, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }),
+    scene.tweens.add({ targets: fly, y: by + size * 0.12, duration: 330, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }),
+  ];
+  c.once(Phaser.GameObjects.Events.DESTROY, () => tweens.forEach((t) => t.remove()));
 }
 
 export function drawBun(scene: Phaser.Scene, size: number, part: 'whole' | 'top' | 'bottom') {
@@ -142,12 +156,14 @@ export function drawMeatball(scene: Phaser.Scene, size: number, d: Doneness) {
   return g;
 }
 
-export const TROLLEY_W = 200;
+export const TROLLEY_W = 190;
+/** Where the middle of the basket opening sits in the trolley image (0 = top). */
+const TROLLEY_OPENING_Y = 0.26;
 
 /** Shopping trolley. Origin is the middle of the basket's top edge. */
 export function drawTrolley(scene: Phaser.Scene): Phaser.GameObjects.GameObject {
   if (scene.textures.exists('trolley')) {
-    const img = scene.add.image(0, 0, 'trolley').setOrigin(0.5, 0.05);
+    const img = scene.add.image(0, 0, 'trolley').setOrigin(0.5, TROLLEY_OPENING_Y);
     img.setScale(TROLLEY_W / img.width);
     return img;
   }

@@ -3,11 +3,11 @@ import { burger } from '../data/burger';
 import type { Caught, Heat, ItemId, LevelDef, Recipe } from '../data/types';
 import { applyGrill, applyHammer, satisfied } from '../logic/kitchen';
 import { buildSchedule, type Slot } from '../logic/schedule';
-import { drawItem, drawTrolley, emojiText, iconButton, label, popup, reduceMotion, TROLLEY_W } from '../game/art';
+import { drawItem, drawTrolley, emojiText, fitImage, iconButton, label, popup, reduceMotion, TROLLEY_W } from '../game/art';
 import { isMuted, sfx, toggleMute } from '../game/sfx';
 import { BELT_LEFT, BELT_RIGHT, BELT_W, C, H, LANE_W, W, laneOf, laneX } from '../game/theme';
 
-const TROLLEY_Y = 990; // top edge of the basket
+const TROLLEY_Y = 960; // middle of the basket opening
 // Half the basket width that counts as a catch. Smaller than half a lane, so the
 // trolley can sit between lanes and dodge.
 const CATCH_HALF = 86;
@@ -65,9 +65,9 @@ export class PlayScene extends Phaser.Scene {
   create() {
     this.drawBackground();
 
-    // Contents go in first so the front wires of the basket draw over them.
+    // Food piles up in the basket opening, drawn in front so it is easy to see.
     this.contents = this.add.container(0, 0);
-    this.trolley = this.add.container(W / 2, TROLLEY_Y, [this.contents, drawTrolley(this)]).setDepth(20);
+    this.trolley = this.add.container(W / 2, TROLLEY_Y, [drawTrolley(this), this.contents]).setDepth(20);
 
     this.drawHud();
     this.showHint();
@@ -197,7 +197,7 @@ export class PlayScene extends Phaser.Scene {
     const hand = emojiText(this, 0, 0, '👆', 64);
     const l = label(this, -90, 0, '◀', 44, C.inkCss);
     const r = label(this, 90, 0, '▶', 44, C.inkCss);
-    this.hint = this.add.container(W / 2, 1215, [l, r, hand]).setDepth(25);
+    this.hint = this.add.container(W / 2, 1240, [l, r, hand]).setDepth(25);
     this.tweens.add({ targets: hand, x: 50, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   }
 
@@ -349,11 +349,17 @@ export class PlayScene extends Phaser.Scene {
   }
 
   private hammerTime() {
-    const hammer = emojiText(this, this.trolley.x + 60, TROLLEY_Y - 170, '🔨', 130).setDepth(45);
-    hammer.setAngle(-70).setOrigin(0.8, 0.8);
+    // Big hammer swings down onto the trolley from the right.
+    let hammer: Phaser.GameObjects.Image | Phaser.GameObjects.Text;
+    if (this.textures.exists('hammer')) {
+      hammer = fitImage(this, this.trolley.x + 120, TROLLEY_Y - 10, 'hammer', 190).setFlipX(true).setOrigin(0.8, 0.88);
+    } else {
+      hammer = emojiText(this, this.trolley.x + 120, TROLLEY_Y - 10, '🔨', 130).setOrigin(0.8, 0.8);
+    }
+    hammer.setDepth(45).setAngle(45);
     this.tweens.add({
       targets: hammer,
-      angle: 10,
+      angle: -30,
       duration: 180,
       ease: 'Cubic.easeIn',
       onComplete: () => {
@@ -403,9 +409,9 @@ export class PlayScene extends Phaser.Scene {
     shown.forEach((c, i) => {
       const col = i % 4;
       const row = Math.floor(i / 4);
-      const x = -54 + col * 36 + (row % 2) * 10;
-      const y = 62 - row * 26;
-      this.contents.add(drawItem(this, x, y, this.recipe.items[c.id], 46, c.doneness));
+      const x = -54 + col * 36 + (row % 2) * 12;
+      const y = 22 - row * 24;
+      this.contents.add(drawItem(this, x, y, this.recipe.items[c.id], 50, c.doneness));
     });
 
     const have = satisfied(this.recipe, this.caught);

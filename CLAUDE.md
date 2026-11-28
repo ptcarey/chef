@@ -34,7 +34,7 @@ Unrelated to any FinCoach project. No financial or compliance framing applies he
 - Font: Baloo 2 variable via `@fontsource-variable/baloo-2` (SIL OFL 1.1).
 - Frame rate is capped at 30 fps (`fps.limit` in `src/main.ts`) with a low-power renderer, to save battery and stop phones heating up. Do not raise it without a reason.
 - Art: every PNG in `src/assets/art/` loads as a texture named after its file. Items point to art with `art` in the recipe; cookable items add the doneness (`patty-raw`, `patty-cooked`, `patty-burnt`). Items with no art fall back to emoji or drawn shapes in `src/game/art.ts`.
-- Current art is cut from the Canvora concept `docs/art/concept-01.webp` by `tools/extract-art.py` (needs numpy, scipy, pillow). Still placeholder: broccoli, donut, hammer (emoji), meatball, grill station and closed mouth expressions (drawn).
+- Art sources: clean Canvora cut-outs go in `docs/art/canvora/` and are trimmed and resized by `tools/prepare-art.py`; pieces cut from the concept image `docs/art/concept-01.webp` come from `tools/extract-art.py`. Both need numpy, scipy and pillow. Still placeholder: broccoli (emoji), meatball, grill station and closed mouth expressions (drawn).
 - Sounds are synthesised in `src/game/sfx.ts` until a CC0 pack is added.
 
 ## Writing conventions
