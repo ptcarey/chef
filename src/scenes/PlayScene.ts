@@ -3,13 +3,15 @@ import { burger } from '../data/burger';
 import type { Caught, Heat, ItemId, LevelDef, Recipe } from '../data/types';
 import { applyGrill, applyHammer, satisfied } from '../logic/kitchen';
 import { buildSchedule, type Slot } from '../logic/schedule';
-import { drawItem, drawTrolley, emojiText, iconButton, label, popup, reduceMotion } from '../game/art';
+import { drawItem, drawTrolley, emojiText, iconButton, label, popup, reduceMotion, TROLLEY_W } from '../game/art';
 import { isMuted, sfx, toggleMute } from '../game/sfx';
-import { BELT_LEFT, BELT_W, C, H, LANE_W, W, laneOf, laneX } from '../game/theme';
+import { BELT_LEFT, BELT_RIGHT, BELT_W, C, H, LANE_W, W, laneOf, laneX } from '../game/theme';
 
 const TROLLEY_Y = 990; // top edge of the basket
-const CATCH_HALF = 105; // half the basket width that counts as a catch
-const ITEM_SIZE = 96;
+// Half the basket width that counts as a catch. Smaller than half a lane, so the
+// trolley can sit between lanes and dodge.
+const CATCH_HALF = 86;
+const ITEM_SIZE = 104;
 const HEAT_LOOK: Record<Heat, { face: string; flames: string }> = {
   low: { face: '🥶', flames: '🔥' },
   medium: { face: '😋', flames: '🔥🔥' },
@@ -63,9 +65,9 @@ export class PlayScene extends Phaser.Scene {
   create() {
     this.drawBackground();
 
-    this.trolley = this.add.container(W / 2, TROLLEY_Y, [drawTrolley(this)]).setDepth(20);
+    // Contents go in first so the front wires of the basket draw over them.
     this.contents = this.add.container(0, 0);
-    this.trolley.add(this.contents);
+    this.trolley = this.add.container(W / 2, TROLLEY_Y, [this.contents, drawTrolley(this)]).setDepth(20);
 
     this.drawHud();
     this.showHint();
@@ -78,7 +80,7 @@ export class PlayScene extends Phaser.Scene {
 
   private steer(p: Phaser.Input.Pointer) {
     if (p.y < 190) return; // leave the top bar for buttons
-    this.targetX = Phaser.Math.Clamp(p.x, BELT_LEFT + 60, BELT_LEFT + BELT_W - 60);
+    this.targetX = Phaser.Math.Clamp(p.x, BELT_LEFT + TROLLEY_W / 2 - 20, BELT_RIGHT - TROLLEY_W / 2 + 20);
     if (this.hint) {
       const h = this.hint;
       this.hint = undefined;
@@ -89,20 +91,69 @@ export class PlayScene extends Phaser.Scene {
   private drawBackground() {
     const g = this.add.graphics();
     g.fillStyle(C.bg, 1).fillRect(0, 0, W, H);
-    g.fillStyle(C.beltEdge, 1).fillRect(BELT_LEFT - 16, 0, BELT_W + 32, H);
 
+    // Moving belt surface: rubber seams plus chevrons on the lane lines.
+    const TH = 240;
     const tex = this.add.graphics();
-    tex.fillStyle(C.belt, 1).fillRect(0, 0, BELT_W, 80);
-    tex.fillStyle(C.beltStripe, 1).fillRect(0, 0, BELT_W, 12);
-    tex.fillStyle(0x3a404d, 1).fillRect(0, 12, BELT_W, 4);
-    tex.generateTexture('belt', BELT_W, 80);
+    tex.fillStyle(0x3d4250, 1).fillRect(0, 0, BELT_W, TH);
+    for (const y of [0, TH / 2]) {
+      tex.fillStyle(0x4b5163, 1).fillRect(0, y, BELT_W, 6);
+      tex.fillStyle(0x2f333d, 1).fillRect(0, y + 6, BELT_W, 3);
+    }
+    tex.fillStyle(0xf3e3c3, 0.55);
+    for (const x of [LANE_W, LANE_W * 2]) {
+      for (const y0 of [TH / 2 - 16]) {
+        tex.fillPoints(
+          [
+            new Phaser.Geom.Point(x - 20, y0),
+            new Phaser.Geom.Point(x, y0 + 18),
+            new Phaser.Geom.Point(x + 20, y0),
+            new Phaser.Geom.Point(x + 20, y0 + 13),
+            new Phaser.Geom.Point(x, y0 + 31),
+            new Phaser.Geom.Point(x - 20, y0 + 13),
+          ],
+          true,
+        );
+      }
+    }
+    tex.generateTexture('belt', BELT_W, TH);
     tex.destroy();
     this.belt = this.add.tileSprite(BELT_LEFT + BELT_W / 2, H / 2, BELT_W, H, 'belt');
 
-    const lanes = this.add.graphics();
-    lanes.lineStyle(3, 0xffffff, 0.08);
-    lanes.lineBetween(BELT_LEFT + LANE_W, 0, BELT_LEFT + LANE_W, H);
-    lanes.lineBetween(BELT_LEFT + LANE_W * 2, 0, BELT_LEFT + LANE_W * 2, H);
+    // Fixed frame: hazard stripes, teal rails, bolts and orange brackets.
+    const f = this.add.graphics().setDepth(5);
+    const stripe = 16;
+    for (const x0 of [BELT_LEFT - stripe, BELT_RIGHT]) {
+      f.fillStyle(C.yellow, 1).fillRect(x0, 0, stripe, H);
+      f.fillStyle(0x1d1f24, 1);
+      for (let y = -stripe; y < H; y += 36) {
+        f.fillPoints(
+          [
+            new Phaser.Geom.Point(x0, y + 16),
+            new Phaser.Geom.Point(x0 + stripe, y),
+            new Phaser.Geom.Point(x0 + stripe, y + 16),
+            new Phaser.Geom.Point(x0, y + 32),
+          ],
+          true,
+        );
+      }
+    }
+    const railW = BELT_LEFT - stripe;
+    for (const x0 of [0, BELT_RIGHT + stripe]) {
+      f.fillStyle(0x0b4f49, 1).fillRect(x0, 0, railW, H);
+      f.fillStyle(C.teal, 1).fillRect(x0 + 4, 0, railW - 8, H);
+      f.fillStyle(0x6fd8cb, 1).fillRect(x0 + 8, 0, 5, H);
+      for (let y = 60; y < H; y += 160) {
+        f.fillStyle(0x1d1f24, 1).fillCircle(x0 + railW / 2, y, 8);
+        f.fillStyle(C.yellow, 1).fillCircle(x0 + railW / 2, y, 5);
+      }
+      for (let y = 300; y < H; y += 420) {
+        f.fillStyle(0x1d1f24, 1).fillRoundedRect(x0 - 2, y - 40, railW + 4, 80, 10);
+        f.fillStyle(0xff7a1a, 1).fillRoundedRect(x0 + 2, y - 36, railW - 4, 72, 8);
+        f.fillStyle(0x1d1f24, 1).fillCircle(x0 + railW / 2, y, 9);
+        f.fillStyle(0xb8c0c8, 1).fillCircle(x0 + railW / 2, y, 6);
+      }
+    }
   }
 
   private drawHud() {
@@ -352,9 +403,9 @@ export class PlayScene extends Phaser.Scene {
     shown.forEach((c, i) => {
       const col = i % 4;
       const row = Math.floor(i / 4);
-      const x = -78 + col * 52;
-      const y = 28 - row * 34;
-      this.contents.add(drawItem(this, x, y, this.recipe.items[c.id], 52, c.doneness));
+      const x = -54 + col * 36 + (row % 2) * 10;
+      const y = 62 - row * 26;
+      this.contents.add(drawItem(this, x, y, this.recipe.items[c.id], 46, c.doneness));
     });
 
     const have = satisfied(this.recipe, this.caught);

@@ -8,9 +8,17 @@ const LIP = 0xe63946;
 const INSIDE = 0x5a1020;
 const TONGUE = 0xff8fa3;
 
-/** The giant mouth. Placeholder drawing until the real character art lands. */
+const TINT: Partial<Record<Face, number>> = { gross: 0xa8e07a, spicy: 0xffa08a };
+
+/**
+ * The giant mouth. Uses the 'mouth-open' image when it is open (squashed for
+ * chomping) and drawn lips for closed expressions until the full expression
+ * set arrives from Canvora.
+ */
 export class Mouth extends Phaser.GameObjects.Container {
   private g: Phaser.GameObjects.Graphics;
+  private img: Phaser.GameObjects.Image | null = null;
+  private imgScale = 1;
   private _open = 0;
   private _face: Face = 'neutral';
 
@@ -22,6 +30,11 @@ export class Mouth extends Phaser.GameObjects.Container {
   ) {
     super(scene, x, y);
     this.g = scene.add.graphics();
+    if (scene.textures.exists('mouth-open')) {
+      this.img = scene.add.image(0, 0, 'mouth-open');
+      this.imgScale = mw / this.img.width;
+      this.add(this.img);
+    }
     this.add(this.g);
     scene.add.existing(this);
     this.redraw();
@@ -48,6 +61,7 @@ export class Mouth extends Phaser.GameObjects.Container {
     const lip = LIPS[this._face] ?? LIP;
     const thick = w * 0.07;
     g.clear();
+    this.img?.setVisible(false);
 
     if (this._open < 0.12) {
       const curve = (cy: number, wobble = 0) => {
@@ -80,8 +94,21 @@ export class Mouth extends Phaser.GameObjects.Container {
         g.fillStyle(TONGUE, 1).fillEllipse(w * 0.08, h * 0.2, w * 0.22, h * 0.44);
         g.lineStyle(4, 0xc2185b, 1).lineBetween(w * 0.08, h * 0.05, w * 0.08, h * 0.32);
       }
+      g.fillStyle(0x1d1f24, 1);
+      for (const p of pts) g.fillCircle(p.x, p.y, thick / 2 + 5);
       g.fillStyle(lip, 1);
       for (const p of pts) g.fillCircle(p.x, p.y, thick / 2);
+      g.fillStyle(0xffffff, 0.5);
+      for (const p of pts.slice(8, 16)) g.fillCircle(p.x, p.y - thick * 0.18, thick / 7);
+      return;
+    }
+
+    if (this.img) {
+      const s = this.imgScale;
+      this.img.setVisible(true).setScale(s, s * (0.22 + 0.78 * this._open));
+      const tint = TINT[this._face];
+      if (tint) this.img.setTint(tint);
+      else this.img.clearTint();
       return;
     }
 

@@ -10,7 +10,12 @@ export interface ItemDef {
   id: ItemId;
   label: string;
   kind: 'ingredient' | 'wrong' | 'tool';
-  /** Placeholder art until the real images are ready. */
+  /**
+   * Image key in src/assets/art. Cookable items add the doneness, so
+   * art 'patty' uses patty-raw, patty-cooked and patty-burnt.
+   */
+  art?: string;
+  /** Placeholder used when there is no image yet. */
   emoji?: string;
   shape?: Shape;
   /** Required ingredient this item counts as. Defaults to its own id. */

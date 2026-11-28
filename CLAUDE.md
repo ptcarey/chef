@@ -32,7 +32,10 @@ Unrelated to any FinCoach project. No financial or compliance framing applies he
 - Pin dependency versions exactly (`.npmrc` has `save-exact`). Do not adopt a release published in the last 14 days.
 - Respect `prefers-reduced-motion` (no camera shake).
 - Font: Baloo 2 variable via `@fontsource-variable/baloo-2` (SIL OFL 1.1).
-- Placeholder art is emoji plus simple drawn shapes in `src/game/art.ts` and `src/game/mouth.ts`. Real art replaces these. Sounds are synthesised in `src/game/sfx.ts` until a CC0 pack is added.
+- Frame rate is capped at 30 fps (`fps.limit` in `src/main.ts`) with a low-power renderer, to save battery and stop phones heating up. Do not raise it without a reason.
+- Art: every PNG in `src/assets/art/` loads as a texture named after its file. Items point to art with `art` in the recipe; cookable items add the doneness (`patty-raw`, `patty-cooked`, `patty-burnt`). Items with no art fall back to emoji or drawn shapes in `src/game/art.ts`.
+- Current art is cut from the Canvora concept `docs/art/concept-01.webp` by `tools/extract-art.py` (needs numpy, scipy, pillow). Still placeholder: broccoli, donut, hammer (emoji), meatball, grill station and closed mouth expressions (drawn).
+- Sounds are synthesised in `src/game/sfx.ts` until a CC0 pack is added.
 
 ## Writing conventions
 
@@ -45,7 +48,8 @@ Unrelated to any FinCoach project. No financial or compliance framing applies he
 - `src/data/` recipe types and the burger recipe (items, penalties, levels)
 - `src/logic/` pure game logic: seeded RNG, round schedule, hammer and grill, scoring
 - `src/scenes/` Phaser scenes: Menu, Play, Result
-- `src/game/` theme, placeholder art, the mouth, sound, local save
+- `src/game/` theme, art helpers, the mouth, sound, local save
+- `src/assets/art/` game images; `docs/art/` source concept art; `tools/` art extraction script
 - `tests/` Vitest unit tests for `src/logic/`
 - `docs/game-design.md` design record; `docs/canvora-prompts.md` art prompts
 - `public/` `_headers`, `robots.txt` (copied into `dist/`)

@@ -105,3 +105,4 @@ Each food is a recipe file: required ingredients, items and penalties, what the 
 | Date | Change |
 |---|---|
 | 28/11/2026 | First design and playable prototype: burger, 3 levels, grill, hammer, scoring out of 10. |
+| 28/11/2026 | First real art cut from Canvora concept 01 (bun, patty raw/cooked/burnt, cheese, tomato, lettuce, sauce, chilli, pasta, poo, trolley, open mouth). Belt widened to 620 of 720 with a teal and hazard-stripe frame. Items 104 px, trolley 200 px, catch zone 86 px either side so the trolley can sit between lanes and dodge. Capped at 30 fps to save battery. |

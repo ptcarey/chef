@@ -2,6 +2,18 @@
 
 Art for Chef. The game currently uses emoji and drawn placeholders, so each image here replaces one placeholder.
 
+## Status (28/11/2026)
+
+Done, cut from concept 01 (`docs/art/concept-01.webp`): top bun, bottom bun, patty (raw and burnt made by recolouring), cheese, tomato, lettuce, sauce, chilli, pasta, poo, open mouth, trolley.
+
+Still needed, in priority order:
+1. **Empty trolley** on its own (the cut-out has gaps where the burger was).
+2. **Broccoli, donut, hammer, meatball** (raw and cooked) to replace emoji and drawn placeholders.
+3. **Mouth expressions** (closed smile, gross, spicy, confused, frown).
+4. **Grill station**, kitchen background, logo and app icon.
+
+Tip from concept 01: ask for one item per image, filling the square. The game sets the size, so the item's size in the picture does not matter.
+
 ## How to use these
 
 1. Run **prompt 1 (style test)** first. Pick the variation you like and save it as a **Style Preset** in Canvora.

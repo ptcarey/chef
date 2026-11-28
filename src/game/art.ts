@@ -32,6 +32,20 @@ export function label(scene: Phaser.Scene, x: number, y: number, text: string, s
     .setOrigin(0.5);
 }
 
+/** Image key for an item, including doneness for cookable items. Null if not loaded. */
+export function artKey(scene: Phaser.Scene, def: ItemDef, doneness?: Doneness): string | null {
+  if (!def.art) return null;
+  const key = def.cookable ? `${def.art}-${doneness ?? 'cooked'}` : def.art;
+  return scene.textures.exists(key) ? key : null;
+}
+
+/** An image scaled to fit inside a size x size box. */
+export function fitImage(scene: Phaser.Scene, x: number, y: number, key: string, size: number) {
+  const img = scene.add.image(x, y, key);
+  img.setScale(size / Math.max(img.width, img.height));
+  return img;
+}
+
 export function drawItem(
   scene: Phaser.Scene,
   x: number,
@@ -41,7 +55,12 @@ export function drawItem(
   doneness?: Doneness,
 ): Phaser.GameObjects.Container {
   const c = scene.add.container(x, y);
-  if (def.shape === 'bun') {
+  const key = artKey(scene, def, doneness);
+  if (key) {
+    const img = fitImage(scene, 0, 0, key, size);
+    if (def.squashY) img.setScale(img.scaleX * 1.2, img.scaleY * def.squashY);
+    c.add(img);
+  } else if (def.shape === 'bun') {
     c.add(drawBun(scene, size, 'whole'));
   } else if (def.shape === 'patty') {
     c.add(drawPatty(scene, size, doneness ?? 'cooked'));
@@ -116,14 +135,22 @@ export function drawMeatball(scene: Phaser.Scene, size: number, d: Doneness) {
   const g = scene.add.graphics();
   const { fill, edge } = MEAT[d];
   const r = size * 0.36;
-  g.fillStyle(edge, 1).fillCircle(0, 3, r + 3);
-  g.fillStyle(fill, 1).fillCircle(0, 0, r);
+  g.fillStyle(0x111111, 1).fillCircle(0, 2, r + 5);
+  g.fillStyle(edge, 1).fillCircle(0, 2, r);
+  g.fillStyle(fill, 1).fillCircle(0, 0, r - 3);
   g.fillStyle(0xffffff, 0.25).fillCircle(-r * 0.35, -r * 0.35, r * 0.25);
   return g;
 }
 
+export const TROLLEY_W = 200;
+
 /** Shopping trolley. Origin is the middle of the basket's top edge. */
-export function drawTrolley(scene: Phaser.Scene) {
+export function drawTrolley(scene: Phaser.Scene): Phaser.GameObjects.GameObject {
+  if (scene.textures.exists('trolley')) {
+    const img = scene.add.image(0, 0, 'trolley').setOrigin(0.5, 0.05);
+    img.setScale(TROLLEY_W / img.width);
+    return img;
+  }
   const g = scene.add.graphics();
   const top = 220;
   const bottom = 170;

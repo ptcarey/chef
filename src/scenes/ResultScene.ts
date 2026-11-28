@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { burger } from '../data/burger';
 import type { Caught, LevelDef, Mood, Recipe } from '../data/types';
 import { scoreFood, type ScoreLine, type ScoreResult } from '../logic/scoring';
-import { drawBun, drawItem, drawKitchen, emojiText, iconButton, label, popup, reduceMotion } from '../game/art';
+import { drawBun, drawItem, drawKitchen, emojiText, fitImage, iconButton, label, popup, reduceMotion } from '../game/art';
 import { Mouth } from '../game/mouth';
 import { sfx } from '../game/sfx';
 import { update } from '../game/storage';
@@ -69,7 +69,15 @@ export class ResultScene extends Phaser.Scene {
     // Keep the build under about 2 seconds however much was caught.
     const gap = Math.min(200, 2000 / Math.max(1, items.length + 1));
 
-    const drop = (obj: Phaser.GameObjects.Container | Phaser.GameObjects.Graphics, ty: number) => {
+    const bun = (part: 'top' | 'bottom') => {
+      const key = part === 'top' ? 'bun-top' : 'bun-bottom';
+      if (!this.textures.exists(key)) return drawBun(this, LAYER_SIZE, part);
+      const img = fitImage(this, 0, 0, key, LAYER_SIZE * 1.25);
+      if (part === 'bottom') img.setScale(img.scaleX, img.scaleY * 0.55);
+      return img;
+    };
+
+    const drop = (obj: Phaser.GameObjects.Container | Phaser.GameObjects.Graphics | Phaser.GameObjects.Image, ty: number) => {
       obj.setAlpha(0).setY(ty - 260);
       food.add(obj);
       this.tweens.add({ targets: obj, y: ty, alpha: 1, duration: 260, delay, ease: 'Bounce.easeOut', onStart: () => sfx.plop() });
@@ -77,15 +85,17 @@ export class ResultScene extends Phaser.Scene {
     };
 
     if (bunAt >= 0) {
-      drop(drawBun(this, LAYER_SIZE, 'bottom'), y);
+      drop(bun('bottom'), y);
       y -= 18;
       for (const c of fillings) {
         const def = this.recipe.items[c.id];
-        const layer = drawItem(this, Phaser.Math.Between(-8, 8), 0, def, def.emoji ? 110 : LAYER_SIZE, c.doneness);
+        const layer = drawItem(this, Phaser.Math.Between(-8, 8), 0, def, def.art || !def.emoji ? LAYER_SIZE : 110, c.doneness);
+        // Flatten top-down pictures a little so they read as layers in a stack.
+        if (def.art) layer.setScale(1, 0.62);
         drop(layer, y);
         y -= step;
       }
-      drop(drawBun(this, LAYER_SIZE, 'top'), y + 6);
+      drop(bun('top'), y - 20);
     } else {
       // No bun: a messy pile.
       for (const c of fillings) {

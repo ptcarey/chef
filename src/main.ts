@@ -3,6 +3,7 @@ import './style.css';
 import Phaser from 'phaser';
 import { C, H, W } from './game/theme';
 import { unlockAudio } from './game/sfx';
+import { BootScene } from './scenes/BootScene';
 import { MenuScene } from './scenes/MenuScene';
 import { PlayScene } from './scenes/PlayScene';
 import { ResultScene } from './scenes/ResultScene';
@@ -31,7 +32,10 @@ async function start() {
       height: H,
     },
     input: { activePointers: 1 },
-    scene: [MenuScene, PlayScene, ResultScene],
+    // A gentle 30 fps is plenty for this game and saves battery and heat.
+    fps: { target: 30, limit: 30 },
+    render: { powerPreference: 'low-power', antialias: true },
+    scene: [BootScene, MenuScene, PlayScene, ResultScene],
   });
   // Handy for local testing only. Not included in production builds.
   if (import.meta.env.DEV) (window as unknown as { game: Phaser.Game }).game = game;

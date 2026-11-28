@@ -24,8 +24,10 @@ export const C = {
   panel: 0xfff6e6,
 };
 
-export const BELT_LEFT = 60;
-export const BELT_RIGHT = 660;
+/** Teal frame and hazard stripe sit outside the belt on each side. */
+export const FRAME_W = 50;
+export const BELT_LEFT = FRAME_W;
+export const BELT_RIGHT = W - FRAME_W;
 export const BELT_W = BELT_RIGHT - BELT_LEFT;
 export const LANE_W = BELT_W / 3;
 export const laneX = (lane: number) => BELT_LEFT + LANE_W * (lane + 0.5);
